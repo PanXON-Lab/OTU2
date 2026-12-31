@@ -124,6 +124,26 @@ set_property -dict {
 ##################################################################
 
 ##################################################################
+# CREATE IP ila_1
+##################################################################
+
+set ila_1 [create_ip -name ila -vendor xilinx.com -library ip -version 6.2 -module_name ila_1]
+
+set_property -dict { 
+  CONFIG.C_PROBE4_WIDTH {64}
+  CONFIG.C_PROBE0_WIDTH {64}
+  CONFIG.C_DATA_DEPTH {4096}
+  CONFIG.C_NUM_OF_PROBES {6}
+  CONFIG.C_INPUT_PIPE_STAGES {2}
+} [get_ips ila_1]
+
+set_property -dict { 
+  GENERATE_SYNTH_CHECKPOINT {0}
+} $ila_1
+
+##################################################################
+
+##################################################################
 # CREATE IP GT_Port3
 ##################################################################
 

@@ -1,30 +1,30 @@
-# ¹¤³ÌÃû³ÆºÍÄ¿Â¼
+# å·¥ç¨‹åç§°å’Œç›®å½•
 set proj_name "OTU2_project"
 set proj_dir  "./build/${proj_name}"
 
-# °´Êµ¼Ê¿ª·¢°åºÍÆ÷¼şĞŞ¸Ä
+# æŒ‰å®é™…å¼€å‘æ¿å’Œå™¨ä»¶ä¿®æ”¹
 set part "xcku5p-ffvb676-1-i"
 
-# ÈçÒÑÓĞ¹¤³Ì£¬¿ÉÑ¡ÔñÏÈÉ¾³ı
+# å¦‚å·²æœ‰å·¥ç¨‹ï¼Œå¯é€‰æ‹©å…ˆåˆ é™¤
 # file delete -force $proj_dir
 
 create_project $proj_name $proj_dir -part $part -force
 
-# Ìí¼Ó RTL ÎÄ¼ş
+# æ·»åŠ  RTL æ–‡ä»¶
 add_files -fileset sources_1 [glob ./rtl/*.v]
 add_files -fileset sources_1 [glob ./rtl/*.vhd]
 
-# Ìí¼ÓÔ¼ÊøÎÄ¼ş
+# æ·»åŠ çº¦æŸæ–‡ä»¶
 add_files -fileset constrs_1 [glob ./constraints/*.xdc]
 
-# ÉèÖÃ¶¥²ãÄ£¿é
-set_property top top [OTU_ports.v]
+# è®¾ç½®é¡¶å±‚æ¨¡å—
+set_property top OTU_ports [current_fileset]
 
 source ./ip/all_ip.tcl
 
-# ¿ÉÑ¡£ºÉèÖÃ·ÂÕæ¶¥²ã
+# å¯é€‰ï¼šè®¾ç½®ä»¿çœŸé¡¶å±‚
 # set_property top tb_top [get_filesets sim_1]
 # update_compile_order -fileset sim_1
 
-# ±£´æ¹¤³Ì
+# ä¿å­˜å·¥ç¨‹
 save_project

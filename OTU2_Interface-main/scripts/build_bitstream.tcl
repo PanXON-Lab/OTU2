@@ -1,16 +1,16 @@
 
 open_project ./build/OTU2_project/OTU2_project.xpr
 
-# ×ÛºÏ
-synth_design -top top -part xcku5p-ffvb676-1-i
+# ç»¼åˆ
+synth_design -top OTU_ports -part xcku5p-ffvb676-1-i
 
-# ÊµÏÖ
+# å®ç°
 opt_design
 place_design
 route_design
 
-# Éú³É±ÈÌØÁ÷
+# ç”Ÿæˆæ¯”ç‰¹æµ
 write_bitstream -force ./build/my_fpga_project/top.bit
 
-# ±£´æÊµÏÖºóµÄ¹¤³Ì
+# ä¿å­˜å®ç°åçš„å·¥ç¨‹
 save_project
